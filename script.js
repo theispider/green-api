@@ -64,16 +64,16 @@ function onSendFileFormSubmit(event) {
 
 async function outputResponse(response) {
     try {
+        if (!response.ok) {
+            toggleError(true);
+            writeToOutput('HTTP Error: ' + response.status + ' ' + response.statusText);
+        } else {
+            toggleError(false);
+        }
+
         if (response.headers.get('Content-Length') !== '0') {
             const data = await response.json();
             writeToOutput(JSON.stringify(data, null, 2));
-        } else {
-            writeToOutput('');
-        }
-        if (!response.ok) {
-            toggleError(true);
-        } else {
-            toggleError(false);
         }
     } catch (e) {
         errorHandler(e);
