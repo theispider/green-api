@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green API</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="settings-container">
+            <form id="initSettingsForm" class="form">
+                <input type="text" id="idInstance" name="idInstance" required placeholder="IdInstance">
+                <input type="password" id="apiTokenInstance" name="apiTokenInstance" required
+                    placeholder="ApiTokenInstance">
+                <button id="getSettings" type="submit" formaction="/getSettings">getSettings</button>
+                <button id="getStateInstance" type="submit" formaction="/getStateInstance">getStateInstance</button>
+            </form>
+
+            <form id="sendMessageForm" class="form">
+                <input type="text" id="chatId" name="chatId" required placeholder="Номер телефона">
+                <textarea id="messageText" name="messageText" required placeholder="Текст сообщения"></textarea>
+                <button id="sendMessage" type="submit" formaction="/sendMessage">sendMessage</button>
+            </form>
+
+            <form id="sendFileForm" class="form">
+                <input type="text" id="fileChatId" name="fileChatId" required placeholder="Номер телефона">
+                <input type="text" id="fileUrl" name="fileUrl" required placeholder="Ссылка на файл">
+                <button id="sendFileMessage" type="submit" formaction="/sendFileMessage">sendFileByUrl</button>
+            </form>
+        </div>
+        <div class="response-container">
+            <label for="responseOutput">Ответ:</label>
+            <textarea id="responseOutput" rows="20" cols="50" readonly></textarea>
+        </div>
+        <div>
+            <span id="errors" class="error"></span>
+        </div>
+    </div>
+</body>
+
+</html>
